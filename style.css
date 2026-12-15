@@ -441,10 +441,12 @@ img {
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.btn-add-cart:hover {
-    background-color: var(--primary);
-    color: #FFFFFF;
-    border-color: var(--primary);
+@media (hover: hover) {
+    .btn-add-cart:hover {
+        background-color: var(--primary);
+        color: #FFFFFF;
+        border-color: var(--primary);
+    }
 }
 
 .btn-add-cart.is-added {
@@ -1179,18 +1181,24 @@ img {
         padding: 2.25rem 1rem 1.75rem;
     }
 
-    .footer-contact {
-            flex-direction: row;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.65rem; /* Separación en el medio */
-            width: auto;
-        }
+   .footer-contact {
+        flex-direction: row;
+        flex-wrap: nowrap; 
+        justify-content: center;
+        gap: 0.45rem; 
+        width: 100%;
+    }
 
     .footer-contact-item {
-        width: auto; /* Evita que se estiren a todo el ancho */
-        padding: 0.45rem 0.85rem;
-        font-size: 0.8rem;
+        width: auto;
+        padding: 0.4rem 0.65rem;
+        font-size: 0.72rem;
+        gap: 0.3rem;
         white-space: nowrap;
+    }
+
+    .footer-contact-item svg {
+        width: 13px;
+        height: 13px;
     }
 }
