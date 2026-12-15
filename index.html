@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lana & Mimo | Amigurumis Tejidos a Mano</title>
+    <link rel="icon" type="image/png" href="img/osito lavanda.ico">
+    
+    <!-- Tipografías suaves, artesanales y modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Barra de Navegación Superior -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="img/osito lavanda.ico" alt="Logo Lana & Mimo" class="logo-icon">
+                <div>Lana<span>&amp;Mimo</span></div>
+            </a>
+            <ul class="nav-links">
+                <li class="nav-actions">
+                    <!-- Mismo ID y SVG que espera tu script.js -->
+                    <button id="theme-toggle" class="btn-theme" aria-label="Cambiar modo de luz">
+                        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <button class="btn-nav toggle-cart">Carrito (<span id="cart-count-nav">0</span>)</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Panel Lateral del Carrito (Mismos IDs y clases) -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <button class="close-cart" aria-label="Cerrar carrito">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-message">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0</span>
+            </div>
+            <button id="go-to-checkout" class="btn-checkout" disabled>Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <!-- Modal para Enviar Pedido por WhatsApp (Mismos IDs y clases) -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <div class="modal-header">
+                <span class="modal-badge">🧶 Último paso</span>
+                <h3>Completá tu Pedido</h3>
+                <p class="modal-subtitle">Dejanos tus datos para coordinar la entrega y el pago por WhatsApp.</p>
+            </div>
+            
+            <div class="modal-total-container">
+                <div class="modal-total-row">
+                    <span>Total estimado:</span>
+                    <strong id="modal-total-amount">$0</strong>
+                </div>
+                <span class="modal-shipping-note">🚚 El costo de envío se acuerda con el vendedor</span>
+            </div>
+
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="client-name">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        Tu Nombre y Apellido
+                    </label>
+                    <input type="text" id="client-name" placeholder="Ej: Sofía Martínez" required>
+                </div>
+                <div class="form-group">
+                    <label for="client-address">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        Dirección o Localidad de Entrega
+                    </label>
+                    <input type="text" id="client-address" placeholder="Ej: Av. Rivadavia 1234, CABA" required>
+                </div>
+
+                <button type="submit" class="btn-pay" id="btn-whatsapp-submit">
+                    <span class="btn-pay-progress" aria-hidden="true"></span>
+                    <span class="btn-pay-label">
+                        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                            <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 28.9l6.676-1.752a12.74 12.74 0 0 0 6.228 1.616h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.752-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.404h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-3.962 1.04 1.058-3.862-.252-.4a10.6 10.6 0 0 1-1.628-5.67c0-5.864 4.772-10.636 10.64-10.636 2.842 0 5.512 1.108 7.52 3.118a10.568 10.568 0 0 1 3.114 7.522c0 5.866-4.772 10.6-10.634 10.6zm5.836-7.968c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.292.32-1.118 1.094-1.118 2.666 0 1.574 1.144 3.094 1.304 3.308.16.212 2.252 3.44 5.456 4.824.762.328 1.356.524 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+                        </svg>
+                        Enviar Pedido por WhatsApp
+                    </span>
+                    <span class="btn-pay-yarn" aria-hidden="true">
+                        <!-- Ícono SVG limpio y tierno de ovillo de lana con aguja de crochet -->
+                        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Aguja de crochet inclinada -->
+                            <path d="M27.5 6.5L10.5 23.5"></path>
+                            <path d="M27.5 6.5C28.3 5.7 29.6 5.8 30.2 6.7C30.7 7.5 30.4 8.6 29.5 9.2"></path>
+                            <!-- Cuerpo del ovillo de lana -->
+                            <circle cx="17" cy="19" r="9.5" fill="#1DB954" stroke="currentColor" stroke-width="2.3"></circle>
+                            <!-- Hebras curvas limpias -->
+                            <path d="M9.5 15.5C13.5 13 18.5 13 23.5 16"></path>
+                            <path d="M8.5 19.5C13 17 19 17 24.5 20"></path>
+                            <path d="M13 10.5C11.5 14.5 11.5 21 13.5 26.5"></path>
+                            <path d="M18.5 10C20 14 20 20.5 18.2 26.5"></path>
+                            <!-- Hebra ondulada suelta -->
+                            <path d="M24.5 24.5C26.5 27 29.5 26.5 31.5 24.5"></path>
+                        </svg>
+                    </span>
+                </button>
+                <p class="modal-footnote">Se abrirá WhatsApp con el resumen de tu carrito listo para enviar.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fondo oscuro cuando se abren paneles -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!-- Presentación Hero -->
+        <header id="inicio" class="hero">
+            <div class="hero-content">
+                <span class="hero-subtitle">🧶 Tejidos 100% a mano · Hilo de algodón</span>
+                <h1>Compañeros tejidos punto a punto con amor</h1>
+                <p>Amigurumis suaves, hipoalergénicos y llenos de color. Ideales para regalar, decorar habitaciones infantiles o coleccionar.</p>
+                <div class="hero-buttons">
+                    <a href="#productos" class="btn-primary">Explorar Amigurumis</a>
+                </div>
+                <div class="hero-badges">
+                    <span class="badge-item"><span class="badge-dot"></span> Hipoalergénicos</span>
+                    <span class="badge-item"><span class="badge-dot"></span> Hechos por encargo</span>
+                    <span class="badge-item"><span class="badge-dot"></span> Envíos a todo el país</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="img/portada.jpeg" alt="Colección de amigurumis tejidos a crochet">
+            </div>
+        </header>
+
+    <!-- Sección de Productos (Misma estructura product-card + data-* para tu script.js) -->
+    <section id="productos" class="products">
+        <div class="section-title">
+            <h2>Nuestros Amigurumis</h2>
+            <p>Elegí tus favoritos, sumalos al carrito y enviá tu pedido directo por WhatsApp.</p>
+        </div>
+        <div class="products-grid">
+            <!-- Producto 1 -->
+            <div class="product-card" data-id="1" data-name="Conejita Orejas Largas" data-price="14500">
+                <div class="product-img">
+                    <span class="product-tag">Más pedido</span>
+                    <img src="img/conejo.jpeg" alt="Conejita Amigurumi">
+                </div>
+                <div class="product-info">
+                    <h3>Conejita Orejas Largas</h3>
+                    <p>Tejida en algodón suave tono crudo con vestido pastel desmontable. Mide 28 cm.</p>
+                    <div class="product-meta">
+                        <span class="price">$14.500</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card" data-id="2" data-name="Osito Dormilón" data-price="12800">
+                <div class="product-img">
+                    <span class="product-tag">Apego</span>
+                    <img src="img/oso.jpeg" alt="Osito Amigurumi">
+                </div>
+                <div class="product-info">
+                    <h3>Osito Dormilón</h3>
+                    <p>Muñeco de apego súper blandito con bufanda tejida en tonos tierra y miel. Mide 24 cm.</p>
+                    <div class="product-meta">
+                        <span class="price">$12.800</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card" data-id="3" data-name="Gato redondito" data-price="15200">
+                <div class="product-img">
+                    <span class="product-tag">Nuevo</span>
+                    <img src="img/gato.jpeg" alt="Gato redondito">
+                </div>
+                <div class="product-info">
+                    <h3>Gato redondito</h3>
+                    <p>Colores terracota vibrantes y detalles bordados a mano. Ideal para decorar repisas.</p>
+                    <div class="product-meta">
+                        <span class="price">$15.200</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card" data-id="4" data-name="Dinosaurio Dino Tierno" data-price="9500">
+                <div class="product-img">
+                    <span class="product-tag">Regalo bebé</span>
+                    <img src="img/dinosaurio.jpeg" alt="Dinosaurio Amigurumi">
+                </div>
+                <div class="product-info">
+                    <h3>Dinosaurio Dino Tierno</h3>
+                    <p>Aro de madera natural pulida sin barniz y cabecita tejida con cascabel interno seguro.</p>
+                    <div class="product-meta">
+                        <span class="price">$9.500</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="product-card" data-id="5" data-name="Pulpo pulpito" data-price="16000">
+                <div class="product-img">
+                    <span class="product-tag">Edición especial</span>
+                    <img src="img/pulpo.jpeg" alt="Pulpo Amigurumi">
+                </div>
+                <div class="product-info">
+                    <h3>Pulpo pulpito</h3>
+                    <p>Tejido en celeste cielo suave con tentaculos espiralados y relleno súper mullido. Mide 26 cm.</p>
+                    <div class="product-meta">
+                        <span class="price">$16.000</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="product-card" data-id="6" data-name="Rana ranosa" data-price="17500">
+                <div class="product-img">
+                    <span class="product-tag">Artesanal</span>
+                    <img src="img/rana.jpeg" alt="Rana Amigurumi">
+                </div>
+                <div class="product-info">
+                    <h3>Rana ranosa</h3>
+                    <p>Tejido en tono verde, con detalles negros y cremita. Mide 30 cm.</p>
+                    <div class="product-meta">
+                        <span class="price">$17.500</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 7 -->
+            <div class="product-card" data-id="7" data-name="Vestido amarillo" data-price="2000">
+                <div class="product-img">
+                    <span class="product-tag">Artesanal</span>
+                    <img src="img/vestido amarillo.jpeg" alt="Vestido amarillo">
+                </div>
+                <div class="product-info">
+                    <h3>Vestido amarillo</h3>
+                    <p>Tejido con color amarillo suave</p>
+                    <div class="product-meta">
+                        <span class="price">$2000</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 8 -->
+            <div class="product-card" data-id="8" data-name="Vestido azul" data-price="4500">
+                <div class="product-img">
+                    <span class="product-tag">Más pedido</span>
+                    <img src="img/vestido azul.jpeg" alt="Vestido azul">
+                </div>
+                <div class="product-info">
+                    <h3>Vestido azul</h3>
+                    <p>Tejida en con lana de color azul</p>
+                    <div class="product-meta">
+                        <span class="price">$4.500</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 9 -->
+            <div class="product-card" data-id="9" data-name="Vestido clarito" data-price="2800">
+                <div class="product-img">
+                    <span class="product-tag">Apego</span>
+                    <img src="img/vestido clarito.jpeg" alt="Vestido clarito">
+                </div>
+                <div class="product-info">
+                    <h3>Vestido clarito</h3>
+                    <p>Tejido en un color clarito</p>
+                    <div class="product-meta">
+                        <span class="price">$2.800</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 10 -->
+            <div class="product-card" data-id="10" data-name="Vestido lavanda" data-price="5200">
+                <div class="product-img">
+                    <span class="product-tag">Nuevo</span>
+                    <img src="img/vestido lavanda.jpeg" alt="Vestido lavanda">
+                </div>
+                <div class="product-info">
+                    <h3>Vestido lavanda</h3>
+                    <p>Tejido en un lavanda suave</p>
+                    <div class="product-meta">
+                        <span class="price">$5.200</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 11 -->
+            <div class="product-card" data-id="11" data-name="Vestido rosa" data-price="9500">
+                <div class="product-img">
+                    <span class="product-tag">Regalo bebé</span>
+                    <img src="img/vestido rosa.jpeg" alt="Vestido rosa">
+                </div>
+                <div class="product-info">
+                    <h3>Vestido rosa</h3>
+                    <p>Tejido en un rosa suave</p>
+                    <div class="product-meta">
+                        <span class="price">$9.500</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 12 -->
+            <div class="product-card" data-id="12" data-name="Vestido verde" data-price="5000">
+                <div class="product-img">
+                    <span class="product-tag">Edición especial</span>
+                    <img src="img/vestido verde.jpeg" alt="Vestido verde">
+                </div>
+                <div class="product-info">
+                    <h3>Vestido verde</h3>
+                    <p>Tejido en verde suave</p>
+                    <div class="product-meta">
+                        <span class="price">$5000</span>
+                        <button class="btn-add-cart">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pagination" class="pagination" aria-label="Páginas del catálogo"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">Lana<span>&Mimo</span></div>
+            <p class="footer-desc">
+                Creamos amigurumis tejidos 100% a mano con hilo de algodón hipoalergénico. Cada muñeco se realiza por encargo cuidando cada puntada y detalle.
+            </p>
+            <div class="footer-contact">
+                <a href="https://wa.me/5491167878640" target="_blank" rel="noopener" class="footer-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    +54 9 11 6787-8640
+                </a>
+                <span class="footer-contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    Envíos a todo el país
+                </span>
+            </div>
+            <p class="footer-copy">&copy; 2026 Lana & Mimo Amigurumis · Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
